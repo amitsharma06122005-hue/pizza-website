@@ -3,881 +3,695 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PIZZARIUM | Ultra-Premium Pizza Experience</title>
+    <title>LUMIÈRE | Luxury Dining & Café</title>
     
-    <!-- External Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    
     <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
     <style>
+        /* --- VARIABLES & RESET --- */
         :root {
-            --bg-dark: #050505;
-            --accent-red: #ff3300;
-            --accent-orange: #ff8800;
-            --accent-gold: #ffd700;
-            --text-light: #f0f0f0;
-            --glass: rgba(255, 255, 255, 0.05);
-            --glass-border: rgba(255, 255, 255, 0.1);
+            --gold: #d4af37;
+            --gold-hover: #b59020;
+            --dark-bg: #0b0b0b;
+            --card-bg: #141414;
+            --text-main: #f0f0f0;
+            --text-muted: #a0a0a0;
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'Montserrat', sans-serif;
+            --transition: all 0.4s ease;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            cursor: none; /* Custom cursor */
         }
 
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            font-family: 'Montserrat', sans-serif;
-            overflow-x: hidden;
+        html {
             scroll-behavior: smooth;
         }
 
-        /* --- Custom Cursor --- */
-        .cursor-dot, .cursor-outline {
-            position: fixed;
-            top: 0;
-            left: 0;
-            transform: translate(-50%, -50%);
-            border-radius: 50%;
-            z-index: 9999;
-            pointer-events: none;
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            line-height: 1.6;
         }
 
-        .cursor-dot {
-            width: 8px;
-            height: 8px;
-            background-color: var(--accent-orange);
-        }
-
-        .cursor-outline {
-            width: 40px;
-            height: 40px;
-            border: 1px solid var(--accent-red);
-            transition: width 0.2s, height 0.2s;
-        }
-
-        body:hover .cursor-outline {
-            width: 50px;
-            height: 50px;
-            background: rgba(255, 69, 0, 0.1);
-            box-shadow: 0 0 20px var(--accent-red);
-        }
-
-        /* --- 3D Background Canvas --- */
-        #canvas-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
-            z-index: -1;
-            background: radial-gradient(circle at center, #1a0a05 0%, #000000 100%);
-        }
-
-        /* --- Navigation --- */
-        header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 20px 50px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 100;
-            backdrop-filter: blur(10px);
-            background: rgba(0,0,0,0.6);
-            border-bottom: 1px solid var(--glass-border);
-            transition: 0.3s;
-        }
-
-        .logo {
-            font-family: 'Cinzel', serif;
-            font-size: 2rem;
-            color: var(--accent-red);
-            text-shadow: 0 0 15px var(--accent-red);
-            letter-spacing: 2px;
-        }
-
-        nav ul {
-            display: flex;
-            gap: 30px;
-            list-style: none;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: white;
-            font-weight: 600;
-            text-transform: uppercase;
-            font-size: 0.8rem;
-            letter-spacing: 1px;
-            position: relative;
-            transition: 0.3s;
-        }
-
-        nav a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0%;
-            height: 2px;
-            background: var(--accent-orange);
-            transition: 0.3s;
-            box-shadow: 0 0 10px var(--accent-orange);
-        }
-
-        nav a:hover::after {
-            width: 100%;
-        }
-
-        /* --- Hero Section --- */
-        .hero {
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: flex-start;
-            padding: 0 10%;
-            position: relative;
-        }
-
-        .hero-content {
-            max-width: 600px;
-            z-index: 2;
-        }
-
-        .hero h1 {
-            font-family: 'Cinzel', serif;
-            font-size: 4.5rem;
-            line-height: 1.1;
-            margin-bottom: 20px;
-            background: linear-gradient(45deg, #fff, #ff8c00);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 0 20px rgba(255, 140, 0, 0.3));
-        }
-
-        .hero h3 {
-            font-size: 1.5rem;
-            color: var(--accent-gold);
-            margin-bottom: 40px;
-            font-weight: 300;
-            letter-spacing: 2px;
-        }
-
-        .cta-btn {
-            display: inline-block;
-            padding: 15px 40px;
-            background: linear-gradient(90deg, var(--accent-red), var(--accent-orange));
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-            text-transform: uppercase;
-            border-radius: 50px;
-            box-shadow: 0 0 30px rgba(255, 69, 0, 0.4);
-            transition: 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .cta-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 50px rgba(255, 69, 0, 0.8);
-        }
-
-        /* --- Section Defaults --- */
-        section {
-            padding: 100px 10%;
-            position: relative;
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 700;
         }
 
         .section-title {
             text-align: center;
-            font-family: 'Cinzel', serif;
-            font-size: 3rem;
-            margin-bottom: 60px;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 4rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition);
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+        }
+
+        nav.scrolled {
+            background: rgba(11, 11, 11, 0.95);
+            padding: 1rem 5%;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
             color: white;
-            text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: var(--transition);
+            position: relative;
         }
 
-        .section-title span {
-            color: var(--accent-red);
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--gold);
+            transition: var(--transition);
         }
 
-        /* --- Menu Section --- */
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn-reserve {
+            padding: 0.8rem 2rem;
+            border: 1px solid var(--gold);
+            background: transparent;
+            color: var(--gold);
+            font-family: var(--font-body);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+            letter-spacing: 1px;
+        }
+
+        .btn-reserve:hover {
+            background: var(--gold);
+            color: black;
+        }
+
+        /* --- HERO SECTION (Parallax) --- */
+        .hero {
+            height: 100vh;
+            width: 100%;
+            /* High Quality Interior Image */
+            background: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+            background-attachment: fixed; /* Parallax Effect */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6); /* Dark Overlay */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1.5s forwards ease-out;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            line-height: 1;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #ddd;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about {
+            padding: 8rem 10%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            background-color: var(--dark-bg);
+        }
+
+        .about-text h2 {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .about-img {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .about-img img {
+            width: 100%;
+            /* Chef / Special Preparation Image */
+            height: 500px;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .about-img:hover img {
+            transform: scale(1.05);
+        }
+
+        /* --- MENU SECTION (Grid) --- */
+        .menu-section {
+            padding: 6rem 5%;
+            background-color: #0f0f0f;
+        }
+
         .menu-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
         }
 
-        .pizza-card {
-            background: var(--glass);
-            border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            padding: 30px;
-            text-align: center;
-            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            backdrop-filter: blur(5px);
-            transform-style: preserve-3d;
-            perspective: 1000px;
-        }
-
-        .pizza-card:hover {
-            transform: translateY(-15px) rotateX(5deg);
-            box-shadow: 0 20px 50px rgba(255, 69, 0, 0.2);
-            border-color: var(--accent-orange);
-        }
-
-        .pizza-img-placeholder {
-            width: 200px;
-            height: 200px;
-            margin: 0 auto 20px;
-            background: radial-gradient(circle, #2a2a2a, #000);
-            border-radius: 50%;
+        .menu-card {
+            background: var(--card-bg);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: var(--transition);
             position: relative;
-            /* In a real scenario, use <img>. Here we simulate 3D visuals with CSS/JS logic */
+            border: 1px solid #222;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
-        
-        /* Fake Pizza Visual CSS */
-        .pizza-vis {
-            width: 100%; height: 100%;
-            border-radius: 50%;
-            background: url('https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=600&auto=format&fit=crop') center/cover;
-            transition: 0.5s;
-        }
-        
-        .pizza-card:hover .pizza-vis {
-            transform: rotate(20deg) scale(1.1);
-        }
 
-        .pizza-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 10px;
-        }
-
-        .pizza-card p {
-            color: #aaa;
-            font-size: 0.9rem;
-            margin-bottom: 20px;
-        }
-
-        .price-tag {
-            font-size: 1.2rem;
-            color: var(--accent-gold);
-            font-weight: bold;
-            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
-        }
-
-        /* --- Other Services --- */
-        .services-container {
-            display: flex;
-            justify-content: space-around;
-            flex-wrap: wrap;
-            gap: 30px;
-        }
-
-        .service-box {
-            flex: 1;
-            min-width: 250px;
-            padding: 40px 20px;
-            background: linear-gradient(145deg, #0f0f0f, #000000);
-            border-radius: 15px;
-            text-align: center;
-            border: 1px solid #222;
-            transition: 0.3s;
-        }
-
-        .service-box:hover {
-            border-color: var(--accent-red);
-            box-shadow: 0 0 30px rgba(255, 51, 0, 0.2);
-        }
-
-        .service-box i {
-            font-size: 3rem;
-            margin-bottom: 20px;
-            color: var(--accent-orange);
-            transition: 0.3s;
-        }
-
-        .service-box:hover i {
-            transform: scale(1.2) rotateY(180deg);
-            text-shadow: 0 0 20px var(--accent-orange);
-        }
-
-        /* --- Reviews --- */
-        .reviews-slider {
-            display: flex;
-            overflow-x: hidden;
-            gap: 30px;
-            padding: 20px 0;
-        }
-
-        .review-card {
-            min-width: 350px;
-            background: rgba(255,255,255,0.03);
-            padding: 30px;
-            border-radius: 15px;
-            border-left: 3px solid var(--accent-gold);
-        }
-
-        .stars {
-            color: var(--accent-gold);
-            margin-bottom: 15px;
-        }
-
-        .user-profile {
-            display: flex;
-            align-items: center;
-            margin-top: 20px;
-        }
-
-        .avatar {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: #333;
-            margin-right: 15px;
-            border: 2px solid var(--accent-red);
-        }
-
-        /* --- Contact --- */
-        .contact-section {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 50px;
-        }
-
-        .contact-form {
-            flex: 1;
-            min-width: 300px;
-        }
-
-        .form-group {
-            position: relative;
-            margin-bottom: 30px;
-        }
-
-        .form-group input, .form-group textarea {
-            width: 100%;
-            padding: 15px;
-            background: transparent;
-            border: none;
-            border-bottom: 2px solid #333;
-            color: white;
-            font-size: 1rem;
-            outline: none;
-            transition: 0.3s;
-        }
-
-        .form-group label {
-            position: absolute;
-            top: 15px;
-            left: 0;
-            color: #666;
-            pointer-events: none;
-            transition: 0.3s;
-        }
-
-        .form-group input:focus, .form-group textarea:focus {
-            border-bottom-color: var(--accent-red);
-            box-shadow: 0 10px 10px -10px var(--accent-red);
-        }
-
-        .form-group input:focus ~ label,
-        .form-group input:valid ~ label,
-        .form-group textarea:focus ~ label,
-        .form-group textarea:valid ~ label {
-            top: -20px;
-            font-size: 0.8rem;
-            color: var(--accent-red);
-        }
-
-        .contact-info {
-            flex: 1;
-            min-width: 300px;
-            background: var(--glass);
-            padding: 40px;
-            border-radius: 20px;
-        }
-
-        /* --- Support/FAQ --- */
-        .faq-item {
-            border-bottom: 1px solid #222;
-            padding: 20px 0;
-        }
-        
-        .faq-question {
-            font-size: 1.1rem;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .faq-answer {
-            max-height: 0;
+        .menu-img-container {
+            height: 250px;
             overflow: hidden;
-            transition: 0.3s;
-            color: #aaa;
-            margin-top: 0;
         }
 
-        .faq-item.active .faq-answer {
-            max-height: 100px;
-            margin-top: 15px;
+        .menu-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
         }
 
-        .faq-item.active .faq-question {
-            color: var(--accent-orange);
+        .menu-card:hover .menu-img-container img {
+            transform: scale(1.1);
         }
 
-        /* --- Footer --- */
+        .menu-details {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .menu-details h3 {
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-details p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        /* --- GALLERY SECTION (Masonry/Grid) --- */
+        .gallery-section {
+            padding: 6rem 5%;
+            background-color: var(--dark-bg);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 300px);
+            gap: 1rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Grid Spanning for Masonry Effect */
+        .g-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 2px;
+        }
+        
+        .g-item:nth-child(1) { grid-column: span 2; grid-row: span 2; } /* Large Hero Gallery Item */
+        .g-item:nth-child(2) { grid-column: span 1; grid-row: span 1; }
+        .g-item:nth-child(3) { grid-column: span 1; grid-row: span 1; }
+        .g-item:nth-child(4) { grid-column: span 2; grid-row: span 1; }
+
+        .g-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease, filter 0.5s ease;
+            filter: grayscale(20%);
+        }
+
+        .g-item:hover img {
+            transform: scale(1.1);
+            filter: grayscale(0%);
+        }
+
+        .g-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+
+        .g-item:hover .g-overlay {
+            transform: translateY(0);
+        }
+
+        /* --- REVIEWS & CONTACT --- */
+        .contact-section {
+            padding: 6rem 5%;
+            background: url('https://images.unsplash.com/photo-1550966871-3ed3c47e2ce2?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+            background-attachment: fixed;
+            position: relative;
+            color: white;
+        }
+
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top:0; left:0; width:100%; height:100%;
+            background: rgba(0,0,0,0.85);
+        }
+
+        .contact-container {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            background: rgba(20, 20, 20, 0.9);
+            padding: 4rem;
+            border: 1px solid #333;
+        }
+
+        form input, form textarea {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: #222;
+            border: 1px solid #444;
+            color: white;
+            font-family: var(--font-body);
+        }
+
+        form button {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gold);
+            border: none;
+            color: black;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        form button:hover {
+            background: white;
+        }
+
         footer {
             background: #000;
-            padding: 50px 10% 20px;
+            padding: 3rem 5%;
+            text-align: center;
             border-top: 1px solid #222;
         }
 
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            margin-bottom: 40px;
+        .socials {
+            margin-bottom: 1rem;
         }
-
-        .social-icons a {
-            color: white;
+        .socials i {
             font-size: 1.5rem;
-            margin-right: 20px;
+            color: var(--gold);
+            margin: 0 10px;
+            cursor: pointer;
             transition: 0.3s;
         }
+        .socials i:hover { color: white; }
 
-        .social-icons a:hover {
-            color: var(--accent-red);
-            text-shadow: 0 0 15px var(--accent-red);
+        /* --- ANIMATION CLASSES --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
-        .copyright {
-            text-align: center;
-            color: #444;
-            font-size: 0.8rem;
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Mobile Adjustments */
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(2, 250px);
+            }
+            .g-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+            .g-item:nth-child(4) { grid-column: span 2; grid-row: span 1; }
+        }
+
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
-            header { padding: 20px; }
-            nav ul { display: none; } /* Simplified for demo */
+            .hero h1 { font-size: 3rem; }
+            .about { grid-template-columns: 1fr; gap: 2rem; }
+            .about-img img { height: 350px; }
+            .nav-links { display: none; } /* Simplified for mobile example */
+            .btn-reserve { display: none; }
+            .logo { font-size: 1.5rem; }
+            .gallery-grid { display: flex; flex-direction: column; }
+            .g-item { height: 300px; width: 100%; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Three.js Background -->
-    <div id="canvas-container"></div>
+    <!-- NAVIGATION -->
+    <nav id="navbar">
+        <a href="#" class="logo">LUMIÈRE</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">Our Story</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#gallery">Ambiance</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="btn-reserve">Book a Table</button>
+    </nav>
 
-    <!-- Custom Cursor -->
-    <div class="cursor-dot" data-cursor-dot></div>
-    <div class="cursor-outline" data-cursor-outline></div>
-
-    <header>
-        <div class="logo">PIZZARIUM</div>
-        <nav>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#menu">Menu</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#reviews">Reviews</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <section id="home" class="hero">
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
         <div class="hero-content">
-            <h1>HOT, FRESH & CHEESY EXPERIENCE</h1>
-            <h3>MADE WITH LOVE, DELIVERED FAST</h3>
-            <a href="#menu" class="cta-btn">Order Now</a>
+            <p>EST. 2024</p>
+            <h1>Taste the Essence of Luxury</h1>
+            <p>A culinary journey through dark elegance and fine taste.</p>
+            <button class="btn-reserve" style="color:white; border-color:white;">Explore Menu</button>
         </div>
     </section>
 
-    <section id="menu">
-        <h2 class="section-title">Our <span>Masterpieces</span></h2>
+    <!-- ABOUT SECTION -->
+    <section class="about fade-in" id="about">
+        <div class="about-img">
+            <!-- Chef / Plating Image -->
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2070&auto=format&fit=crop" alt="Chef preparing food">
+        </div>
+        <div class="about-text">
+            <h2>The Art of Dining</h2>
+            <p>At Lumière, we believe that dining is an immersive experience. Nestled in the heart of the city, our interiors blend industrial chic with warm, golden opulence.</p>
+            <p>Our chefs curate seasonal menus using the finest organic ingredients, transforming simple flavors into gourmet masterpieces. Whether it's a quiet coffee or a five-course dinner, perfection is our standard.</p>
+            <button class="btn-reserve">Read More</button>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section class="menu-section fade-in" id="menu">
+        <h2 class="section-title">Chef's Selection</h2>
+        <p class="section-subtitle">Exquisite Flavors & Culinary Delights</p>
+        
         <div class="menu-grid">
-            <!-- Pizza 1 -->
-            <div class="pizza-card">
-                <div class="pizza-img-placeholder">
-                    <div class="pizza-vis" style="background-image: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=481&auto=format&fit=crop');"></div>
+            
+            <!-- 1. Steak -->
+            <div class="menu-card">
+                <div class="menu-img-container">
+                    <img src="https://images.unsplash.com/photo-1546964124-0cce460f38ef?q=80&w=2070&auto=format&fit=crop" alt="Grilled Steak">
                 </div>
-                <h3>The Inferno</h3>
-                <p>Spicy pepperoni, jalapeños, red chili flakes, and ghost pepper sauce.</p>
-                <div class="price-tag">$24.99</div>
+                <div class="menu-details">
+                    <h3>Prime Ribeye Steak</h3>
+                    <p>Char-grilled premium cut with herb butter and roasted asparagus.</p>
+                    <span class="price">$45</span>
+                </div>
             </div>
-            <!-- Pizza 2 -->
-            <div class="pizza-card">
-                <div class="pizza-img-placeholder">
-                    <div class="pizza-vis" style="background-image: url('https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=600&auto=format&fit=crop');"></div>
+
+            <!-- 2. Pizza -->
+            <div class="menu-card">
+                <div class="menu-img-container">
+                    <img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?q=80&w=2070&auto=format&fit=crop" alt="Gourmet Pizza">
                 </div>
-                <h3>Golden Cheese</h3>
-                <p>Four cheese blend, truffle oil, and edible gold flakes.</p>
-                <div class="price-tag">$32.99</div>
+                <div class="menu-details">
+                    <h3>Truffle Mushroom Pizza</h3>
+                    <p>Thin crust, white truffle oil, wild mushrooms, and fresh mozzarella.</p>
+                    <span class="price">$28</span>
+                </div>
             </div>
-            <!-- Pizza 3 -->
-            <div class="pizza-card">
-                <div class="pizza-img-placeholder">
-                    <div class="pizza-vis" style="background-image: url('https://images.unsplash.com/photo-1574071318500-256488f56f31?q=80&w=600&auto=format&fit=crop');"></div>
+
+            <!-- 3. Pasta -->
+            <div class="menu-card">
+                <div class="menu-img-container">
+                    <img src="https://images.unsplash.com/photo-1626844131082-256783844137?q=80&w=1935&auto=format&fit=crop" alt="Alfredo Pasta">
                 </div>
-                <h3>Veggie Supreme</h3>
-                <p>Farm fresh bell peppers, olives, mushrooms, and cherry tomatoes.</p>
-                <div class="price-tag">$22.99</div>
+                <div class="menu-details">
+                    <h3>Creamy Alfredo</h3>
+                    <p>Handmade fettuccine tossed in rich parmesan cream sauce.</p>
+                    <span class="price">$24</span>
+                </div>
+            </div>
+
+            <!-- 4. Coffee -->
+            <div class="menu-card">
+                <div class="menu-img-container">
+                    <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=1888&auto=format&fit=crop" alt="Cappuccino">
+                </div>
+                <div class="menu-details">
+                    <h3>Artisan Cappuccino</h3>
+                    <p>Freshly brewed arabica beans with velvety micro-foam art.</p>
+                    <span class="price">$8</span>
+                </div>
+            </div>
+
+            <!-- 5. Burger -->
+            <div class="menu-card">
+                <div class="menu-img-container">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1899&auto=format&fit=crop" alt="Burger">
+                </div>
+                <div class="menu-details">
+                    <h3>Signature Black Burger</h3>
+                    <p>Double patty, caramelized onions, cheddar, and secret sauce.</p>
+                    <span class="price">$22</span>
+                </div>
+            </div>
+
+            <!-- 6. Dessert -->
+            <div class="menu-card">
+                <div class="menu-img-container">
+                    <img src="https://images.unsplash.com/photo-1624353365286-3f8d62daad51?q=80&w=2070&auto=format&fit=crop" alt="Lava Cake">
+                </div>
+                <div class="menu-details">
+                    <h3>Chocolate Lava Cake</h3>
+                    <p>Molten center dark chocolate cake served with vanilla bean ice cream.</p>
+                    <span class="price">$16</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section class="gallery-section fade-in" id="gallery">
+        <h2 class="section-title">The Ambiance</h2>
+        <p class="section-subtitle">Experience the Vibe</p>
+
+        <div class="gallery-grid">
+            <!-- Large Seating Area -->
+            <div class="g-item">
+                <img src="https://images.unsplash.com/photo-1514362545857-3bc16549766b?q=80&w=2070&auto=format&fit=crop" alt="Luxury Bar">
+                <div class="g-overlay">
+                    <h4>The Cocktail Bar</h4>
+                </div>
+            </div>
+            <!-- Detail Shot -->
+            <div class="g-item">
+                <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=2070&auto=format&fit=crop" alt="Restaurant Interior">
+                <div class="g-overlay">
+                    <h4>Modern Seating</h4>
+                </div>
+            </div>
+            <!-- Lighting Shot -->
+            <div class="g-item">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1974&auto=format&fit=crop" alt="Ambiance Lights">
+                <div class="g-overlay">
+                    <h4>Cinematic Lighting</h4>
+                </div>
+            </div>
+            <!-- Wide Shot -->
+            <div class="g-item">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=2070&auto=format&fit=crop" alt="Full Restaurant View">
+                <div class="g-overlay">
+                    <h4>Main Dining Hall</h4>
+                </div>
             </div>
         </div>
     </section>
 
-    <section id="services">
-        <h2 class="section-title">Exclusive <span>Services</span></h2>
-        <div class="services-container">
-            <div class="service-box">
-                <i class="fas fa-pizza-slice"></i>
-                <h3>Custom Catering</h3>
-                <p>Elevate your events with our live pizza stations and gourmet chefs.</p>
-            </div>
-            <div class="service-box">
-                <i class="fas fa-truck-fast"></i>
-                <h3>Turbo Delivery</h3>
-                <p>30 minutes or it's free. We use heated thermal bags for maximum freshness.</p>
-            </div>
-            <div class="service-box">
-                <i class="fas fa-crown"></i>
-                <h3>VIP Membership</h3>
-                <p>Priority booking, secret menu access, and monthly tasting events.</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="reviews">
-        <h2 class="section-title">Customer <span>Love</span></h2>
-        <div class="reviews-slider">
-            <div class="review-card">
-                <div class="stars">★★★★★</div>
-                <p>"Absolutely mind-blowing. The crust was perfectly charred and the cheese pull was insane!"</p>
-                <div class="user-profile">
-                    <div class="avatar" style="background-image: url('https://i.pravatar.cc/150?img=1'); background-size: cover;"></div>
-                    <span>James D.</span>
-                </div>
-            </div>
-            <div class="review-card">
-                <div class="stars">★★★★★</div>
-                <p>"The 3D website experience is just a preview of how good the actual pizza is. 10/10."</p>
-                <div class="user-profile">
-                    <div class="avatar" style="background-image: url('https://i.pravatar.cc/150?img=5'); background-size: cover;"></div>
-                    <span>Sarah M.</span>
-                </div>
-            </div>
-            <div class="review-card">
-                <div class="stars">★★★★★</div>
-                <p>"Catering service for our corporate event was flawless. Highly recommended."</p>
-                <div class="user-profile">
-                    <div class="avatar" style="background-image: url('https://i.pravatar.cc/150?img=12'); background-size: cover;"></div>
-                    <span>Michael R.</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact" class="contact-section">
-        <div class="contact-form">
-            <h2 style="color:white; margin-bottom:30px;">Get in Touch</h2>
+    <!-- REVIEWS / CONTACT -->
+    <section class="contact-section" id="contact">
+        <div class="contact-container fade-in">
+            <h2>Reserve Your Table</h2>
+            <p>Join us for an unforgettable evening.</p>
+            <br>
             <form>
-                <div class="form-group">
-                    <input type="text" required>
-                    <label>Your Name</label>
-                </div>
-                <div class="form-group">
-                    <input type="email" required>
-                    <label>Email Address</label>
-                </div>
-                <div class="form-group">
-                    <textarea rows="4" required></textarea>
-                    <label>Message</label>
-                </div>
-                <button type="button" class="cta-btn">Send Message</button>
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <input type="datetime-local" required style="color-scheme: dark;">
+                <textarea rows="4" placeholder="Special Requests (Allergies, Occasions)"></textarea>
+                <button type="submit">Confirm Reservation</button>
             </form>
         </div>
-        <div class="contact-info">
-            <h3 style="color:var(--accent-gold); margin-bottom:20px;">Support & FAQ</h3>
-            
-            <div class="faq-item">
-                <div class="faq-question">Do you offer gluten-free? <span>+</span></div>
-                <div class="faq-answer">Yes, we have a premium cauliflower crust option available for all pizzas.</div>
-            </div>
-            <div class="faq-item">
-                <div class="faq-question">What are your hours? <span>+</span></div>
-                <div class="faq-answer">We are open from 11:00 AM to 2:00 AM daily.</div>
-            </div>
-            
-            <div style="margin-top: 30px; color: #aaa;">
-                <p><i class="fas fa-map-marker-alt"></i> 123 Gourmet Ave, Food City</p>
-                <p><i class="fas fa-phone"></i> +1 (800) PIZZA-GO</p>
-            </div>
-        </div>
     </section>
 
+    <!-- FOOTER -->
     <footer>
-        <div class="footer-content">
-            <div class="logo">PIZZARIUM</div>
-            <div class="social-icons">
-                <a href="#"><i class="fab fa-instagram"></i></a>
-                <a href="#"><i class="fab fa-facebook-f"></i></a>
-                <a href="#"><i class="fab fa-twitter"></i></a>
-            </div>
+        <div class="logo" style="font-size: 1.5rem; margin-bottom: 1rem; display: inline-block;">LUMIÈRE</div>
+        <div class="socials">
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-facebook-f"></i>
+            <i class="fab fa-twitter"></i>
         </div>
-        <div class="copyright">
-            © 2024 Pizzarium Luxury Dining. All Rights Reserved.
-        </div>
+        <p style="color: #666; font-size: 0.8rem;">&copy; 2026 Lumière Restaurant. All rights reserved.</p>
     </footer>
 
-    <!-- Libraries -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-
+    <!-- JAVASCRIPT -->
     <script>
-        // --- 1. Custom Cursor Logic ---
-        const cursorDot = document.querySelector('[data-cursor-dot]');
-        const cursorOutline = document.querySelector('[data-cursor-outline]');
-
-        window.addEventListener('mousemove', function(e) {
-            const posX = e.clientX;
-            const posY = e.clientY;
-
-            cursorDot.style.left = `${posX}px`;
-            cursorDot.style.top = `${posY}px`;
-
-            // Adding a slight delay to the outline for smooth feel
-            cursorOutline.animate({
-                left: `${posX}px`,
-                top: `${posY}px`
-            }, { duration: 500, fill: "forwards" });
-        });
-
-        // --- 2. Three.js High-End Animation ---
-        const scene = new THREE.Scene();
-        // Add subtle fog for depth
-        scene.fog = new THREE.FogExp2(0x050505, 0.002);
-
-        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-        
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(window.devicePixelRatio);
-        document.getElementById('canvas-container').appendChild(renderer.domElement);
-
-        // -- Lighting --
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
-        scene.add(ambientLight);
-
-        const pointLight = new THREE.PointLight(0xff4500, 2, 50); // Orange glow
-        pointLight.position.set(5, 5, 5);
-        scene.add(pointLight);
-        
-        const spotLight = new THREE.SpotLight(0xffd700, 2); // Gold spotlight
-        spotLight.position.set(-5, 10, 5);
-        scene.add(spotLight);
-
-        // -- Constructing a Procedural 3D Pizza --
-        // Since we can't load external GLTF files reliably in a single file without hosting,
-        // we build a stylized abstract pizza using geometry.
-
-        const pizzaGroup = new THREE.Group();
-
-        // 1. Crust
-        const crustGeometry = new THREE.CylinderGeometry(3.2, 3, 0.2, 32);
-        const crustMaterial = new THREE.MeshStandardMaterial({ 
-            color: 0x8b4513, // Brown
-            roughness: 0.8 
-        });
-        const crust = new THREE.Mesh(crustGeometry, crustMaterial);
-        pizzaGroup.add(crust);
-
-        // 2. Cheese Layer
-        const cheeseGeometry = new THREE.CylinderGeometry(3, 3, 0.25, 32);
-        const cheeseMaterial = new THREE.MeshStandardMaterial({ 
-            color: 0xffaa00, // Cheese yellow/orange
-            roughness: 0.4,
-            metalness: 0.1
-        });
-        const cheese = new THREE.Mesh(cheeseGeometry, cheeseMaterial);
-        cheese.position.y = 0.05;
-        pizzaGroup.add(cheese);
-
-        // 3. Pepperoni (Procedural scattering)
-        const pepGeometry = new THREE.CylinderGeometry(0.4, 0.4, 0.05, 16);
-        const pepMaterial = new THREE.MeshStandardMaterial({ color: 0xaa0000 }); // Dark red
-
-        for(let i=0; i<8; i++) {
-            const pep = new THREE.Mesh(pepGeometry, pepMaterial);
-            // Random position on top of cheese
-            const angle = Math.random() * Math.PI * 2;
-            const radius = Math.random() * 2;
-            pep.position.set(Math.cos(angle)*radius, 0.2, Math.sin(angle)*radius);
-            pep.rotation.x = Math.random() * 0.1; // slight tilt
-            pizzaGroup.add(pep);
-        }
-
-        // 4. Basil/Greenery
-        const basilGeometry = new THREE.BoxGeometry(0.15, 0.02, 0.3);
-        const basilMaterial = new THREE.MeshStandardMaterial({ color: 0x228b22 });
-        for(let i=0; i<15; i++) {
-            const basil = new THREE.Mesh(basilGeometry, basilMaterial);
-            const angle = Math.random() * Math.PI * 2;
-            const radius = Math.random() * 2.5;
-            basil.position.set(Math.cos(angle)*radius, 0.22, Math.sin(angle)*radius);
-            basil.rotation.y = Math.random() * Math.PI;
-            pizzaGroup.add(basil);
-        }
-
-        // Position the whole pizza group
-        pizzaGroup.rotation.x = 0.5; // Tilt towards camera
-        pizzaGroup.rotation.z = 0.2;
-        pizzaGroup.position.x = 2; // Offset to right for Hero text space
-        
-        // Mobile adjustment
-        if(window.innerWidth < 768) {
-            pizzaGroup.position.x = 0;
-            pizzaGroup.position.y = 1;
-            pizzaGroup.scale.set(0.7, 0.7, 0.7);
-        }
-
-        scene.add(pizzaGroup);
-
-        // -- Particles (Floating flour/sparks) --
-        const particlesGeometry = new THREE.BufferGeometry();
-        const particlesCount = 700;
-        const posArray = new Float32Array(particlesCount * 3);
-
-        for(let i=0; i<particlesCount * 3; i++) {
-            // Spread particles across the screen
-            posArray[i] = (Math.random() - 0.5) * 20; 
-        }
-
-        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-        const particlesMaterial = new THREE.PointsMaterial({
-            size: 0.05,
-            color: 0xff8800,
-            transparent: true,
-            opacity: 0.8,
-            blending: THREE.AdditiveBlending
-        });
-
-        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
-        scene.add(particlesMesh);
-
-        camera.position.z = 8;
-
-        // -- Animation Loop --
-        let mouseX = 0;
-        let mouseY = 0;
-
-        document.addEventListener('mousemove', (event) => {
-            mouseX = event.clientX / window.innerWidth - 0.5;
-            mouseY = event.clientY / window.innerHeight - 0.5;
-        });
-
-        function animate() {
-            requestAnimationFrame(animate);
-
-            // Rotate Pizza
-            pizzaGroup.rotation.y += 0.005;
-
-            // Parallax effect based on mouse
-            pizzaGroup.rotation.x += (mouseY * 0.5 - pizzaGroup.rotation.x + 0.5) * 0.05;
-            pizzaGroup.rotation.z += (mouseX * 0.5 - pizzaGroup.rotation.z + 0.2) * 0.05;
-
-            // Rotate particles slowly
-            particlesMesh.rotation.y = -mouseX * 0.2;
-            particlesMesh.rotation.x = -mouseY * 0.2;
-
-            renderer.render(scene, camera);
-        }
-
-        animate();
-
-        // -- Window Resize Handler --
-        window.addEventListener('resize', () => {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-            
-            if(window.innerWidth < 768) {
-                pizzaGroup.position.x = 0;
+        // 1. Sticky Navbar Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
             } else {
-                pizzaGroup.position.x = 2;
+                navbar.classList.remove('scrolled');
             }
         });
 
+        // 2. Scroll Animation (Fade In)
+        const observerOptions = {
+            threshold: 0.1
+        };
 
-        // --- 3. GSAP Animations (Scroll & Hover) ---
-        gsap.registerPlugin(ScrollTrigger);
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Run only once
+                }
+            });
+        }, observerOptions);
 
-        // Hero Text Fade In
-        gsap.from(".hero-content > *", {
-            y: 50,
-            opacity: 0,
-            duration: 1.5,
-            stagger: 0.2,
-            ease: "power3.out"
-        });
+        const fadeElements = document.querySelectorAll('.fade-in');
+        fadeElements.forEach(el => observer.observe(el));
 
-        // Pizza "Explosion" / Spin on Scroll
-        // We move the 3D pizza based on scroll position
-        gsap.to(pizzaGroup.position, {
-            scrollTrigger: {
-                trigger: "body",
-                start: "top top",
-                end: "bottom bottom",
-                scrub: 1
-            },
-            y: -5, // Move down as we scroll
-            x: window.innerWidth < 768 ? 0 : -2 // Move left
-        });
-
-        gsap.to(pizzaGroup.rotation, {
-            scrollTrigger: {
-                trigger: "body",
-                start: "top top",
-                end: "bottom bottom",
-                scrub: 1
-            },
-            y: 10 // Rotate multiple times
-        });
-
-        // Menu Cards Animation
-        gsap.from(".pizza-card", {
-            scrollTrigger: {
-                trigger: "#menu",
-                start: "top 80%",
-            },
-            y: 100,
-            opacity: 0,
-            duration: 0.8,
-            stagger: 0.2,
-            ease: "back.out(1.7)"
-        });
-
-        // Support Accordion Logic
-        const faqItems = document.querySelectorAll('.faq-item');
-        faqItems.forEach(item => {
-            item.querySelector('.faq-question').addEventListener('click', () => {
-                item.classList.toggle('active');
+        // 3. Smooth Scroll for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
             });
         });
-
     </script>
 </body>
 </html>
